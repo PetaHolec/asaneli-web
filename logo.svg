@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 93" width="100" height="93">
+  <title>ASA NELI s.r.o.</title>
+  <g fill="#fbf210" stroke="#1c1800" stroke-width="1.45" fill-rule="evenodd">
+    <path d="M33.2 15.2C15 18.5 .75 33 .75 52C1.2 65 9 75 19.4 82.2L23.9 75.1C15 68.5 9.2 59 9.2 48.4H26L26.3 59.5H35Z M25 26.8C19 29 13.5 34 10.5 40.1L25.6 39.9Z"/>
+    <path d="M53.3 .8L59.7 5.8C55 11 46.7 18.5 46.7 25.8C46.7 31.5 58.8 35 58.8 47C58.8 56 52 64 45 71.3L38.6 65.7C44 60.5 50.5 53 50.5 46.5C50.5 39 38.5 35.5 38.5 25.5C38.5 17 46 8 53.3 .8Z"/>
+    <path d="M63.6 15.2C82 18.5 96 33 96 52C95.6 65 87.5 75 77.3 82.1L72.6 74.9C81.5 68 87.3 59 87.3 48.5H70.4L70.3 59.5H61.6Z M71.4 26.8C77.5 29 83 34 85.8 40.1L71.1 39.9Z"/>
+  </g>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#1c1800" stroke-width="6.6" d="M26.3 89.2L30.7 76.7L34.2 89.2L38.8 76.7"/>
+    <path stroke="#fbf210" stroke-width="3.5" d="M26.3 89.2L30.7 76.7L34.2 89.2L38.8 76.7"/>
+    <path stroke="#1c1800" stroke-width="6.6" d="M42.7 89.2L45.8 76.7H49.4M44 83.8H48M42.7 89.2H47.7"/>
+    <path stroke="#fbf210" stroke-width="3.5" d="M42.7 89.2L45.8 76.7H49.4M44 83.8H48M42.7 89.2H47.7"/>
+    <path stroke="#1c1800" stroke-width="6.6" d="M56.5 76.7L53 89.2H57.2"/>
+    <path stroke="#fbf210" stroke-width="3.5" d="M56.5 76.7L53 89.2H57.2"/>
+    <path stroke="#1c1800" stroke-width="6.6" d="M66.6 76.7L62.4 89.2"/>
+    <path stroke="#fbf210" stroke-width="3.5" d="M66.6 76.7L62.4 89.2"/>
+  </g>
+  <g fill="none" stroke="#111" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M77.2 87.6C76.4 86.7 74.7 86.9 74.7 88.1C74.8 89.3 77.1 89 76.9 90.3C76.7 91.5 74.6 91.7 74 90.7"/>
+    <path d="M84 91.3L84.9 87M84.6 88.4C85.2 87.1 86.2 86.8 87.3 87.1"/>
+    <ellipse cx="94.2" cy="89.1" rx="2.1" ry="2.3" transform="rotate(14 94.2 89.1)"/>
+    <path stroke-width="2" d="M80.1 91.2h.3M88.1 91.2h.3M98.8 91.2h.2"/>
+  </g>
+</svg>
