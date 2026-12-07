@@ -505,7 +505,6 @@ html:not(.js) .chips { display: none; }
 .board__figure { font-family: var(--display); font-weight: 900; font-size: min(clamp(34px, 3.2vw, 46px), max(24px, calc((100cqw - 80px) / (var(--n, 14) * .5)))); line-height: 1; background: var(--navy); color: var(--yellow); padding: 10px 14px 8px; border-radius: var(--r-s); }
 .board__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; width: 100%; }
 .board__year { font-size: 14px; font-weight: 800; }
-.board__state { font-size: 13.5px; font-weight: 800; background: var(--navy); color: var(--white); padding: 5px 13px; border-radius: 999px; }
 .board__body { padding: 24px 26px 28px; display: grid; gap: 18px; }
 .board h3 { font-size: clamp(34px, 3vw, 46px); line-height: 1; }
 .board dl > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 4px 16px; padding: 12px 0; border-top: 1.5px solid var(--line); font-size: 15.5px; line-height: 1.5; }
