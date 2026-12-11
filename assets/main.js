@@ -39,63 +39,19 @@
 
   /* Mapa působnosti ------------------------------------------------------ */
   $$('[data-region-list]').forEach((list) => {
-    const map = $('.map', list.closest('.region'));
+    const map = $('.czmap', list.closest('.region'));
     if (!map) return;
-    const items = $$('li', list);
     const focus = (li) => {
-      items.forEach((i) => i.classList.toggle('is-active', i === li));
       if (li) map.setAttribute('data-focus', li.dataset.area);
       else map.removeAttribute('data-focus');
     };
-    items.forEach((li) => {
+    $$('li', list).forEach((li) => {
       li.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && focus(li));
       li.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && focus(null));
-      li.addEventListener('focus', () => focus(li));
-      li.addEventListener('blur', () => focus(null));
-      li.addEventListener('click', () => focus(li));
+      li.addEventListener('focusin', () => focus(li));
+      li.addEventListener('focusout', () => focus(null));
     });
   });
-
-  /* Posuvník zakázek ----------------------------------------------------- */
-  $$('[data-rail]').forEach((rail) => {
-    const track = $('[data-rail-track]', rail);
-    const prev = $('[data-rail-prev]', rail);
-    const next = $('[data-rail-next]', rail);
-    const sync = () => {
-      const max = track.scrollWidth - track.clientWidth;
-      prev.disabled = track.scrollLeft < 4;
-      next.disabled = track.scrollLeft > max - 4;
-      prev.parentElement.hidden = max < 4;
-    };
-    const move = (dir) => {
-      const step = track.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-      track.scrollBy({ left: dir * step, behavior: reduced ? 'auto' : 'smooth' });
-    };
-    prev.addEventListener('click', () => move(-1));
-    next.addEventListener('click', () => move(1));
-    track.addEventListener('scroll', sync, { passive: true });
-    addEventListener('resize', sync);
-    sync();
-  });
-
-  /* Filtr zakázek -------------------------------------------------------- */
-  const filter = $('[data-filter]');
-  if (filter) {
-    const buttons = $$('button', filter);
-    const apply = (value) => {
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
-      $$('[data-group]').forEach((group) => {
-        let visible = 0;
-        $$('[data-services]', group).forEach((card) => {
-          const show = !value || card.dataset.services.split(' ').includes(value);
-          card.hidden = !show;
-          if (show) visible++;
-        });
-        group.hidden = !visible;
-      });
-    };
-    buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.value)));
-  }
 
   /* Formulář ------------------------------------------------------------- */
   const fields = (name) => form && form.elements.namedItem(name);
@@ -104,15 +60,19 @@
     const status = $('[data-form-status]', form);
     const msg = status.dataset;
     const service = fields('sluzba');
-    const scaffold = $('[data-scaffold-fields]', form);
-    const works = $('[data-works-fields]', form);
     const hint = $('[data-hints]', form);
     const hints = hint ? JSON.parse(hint.dataset.hints) : {};
+    const dateLabel = $('[data-label-scaffold]', form);
     const syncService = () => {
-      scaffold.hidden = service.value !== 'pronajem-leseni';
-      // Skrytá skupina je zároveň vypnutá, takže se zaškrtnuté práce neodešlou.
-      if (works) works.hidden = works.disabled = service.value !== 'stavebni-prace';
-      if (hint) hint.textContent = hints[service.value] || hints[''];
+      const v = service.value;
+      // Pole jiných služeb se skryjí a vypnou, takže se neodešlou.
+      $$('[data-for]', form).forEach((box) => {
+        const on = box.dataset.for.split(' ').includes(v);
+        box.hidden = !on;
+        $$('input', box).forEach((i) => { i.disabled = !on; });
+      });
+      if (dateLabel) dateLabel.textContent = v === 'pronajem-leseni' ? dateLabel.dataset.labelScaffold : dateLabel.dataset.labelDefault;
+      if (hint) hint.textContent = hints[v] || hints[''];
     };
     service.addEventListener('change', syncService);
     syncService();
@@ -154,14 +114,12 @@
 
     const mailto = () => {
       const label = service.value ? service.options[service.selectedIndex].text : '';
+      const on = (n) => (fields(n).disabled ? '' : fields(n).value);
       const lines = [
         ['Služba', label], ['Jméno', fields('jmeno').value], ['Telefon', fields('telefon').value],
         ['E-mail', fields('email').value], ['Obec', fields('obec').value],
-        ['Práce', works && !works.disabled ? $$('input:checked', works).map((i) => i.parentNode.textContent.trim()).join(', ') : ''],
-        ['Délka fasády (m)', scaffold.hidden ? '' : fields('delka').value],
-        ['Výška (m)', scaffold.hidden ? '' : fields('vyska').value],
-        ['Termín', scaffold.hidden ? '' : fields('termin').value],
-        ['Montáž a doprava', scaffold.hidden || !fields('montaz').value ? '' : fields('montaz').options[fields('montaz').selectedIndex].text],
+        ['Délka stěny (m)', on('delka')], ['Výška stěny (m)', on('vyska')], ['Plocha (m²)', on('plocha')],
+        [dateLabel ? dateLabel.textContent : 'Termín', fields('termin').value],
       ].filter(([, val]) => val).map(([k, val]) => `${k}: ${val}`);
       const body = `${lines.join('\n')}\n\n${fields('zprava').value}`;
       return `mailto:${form.dataset.email}?subject=${encodeURIComponent(`Poptávka${label ? `: ${label}` : ''}`)}&body=${encodeURIComponent(body)}`;
@@ -200,8 +158,10 @@
       }
     });
 
-    // Rozměry přenesené z jiné stránky
+    // Služba a rozměry přenesené z jiné stránky (/kontakt/?sluzba=…, ?delka=…&vyska=…)
     const q = new URLSearchParams(location.search);
+    const wanted = q.get('sluzba');
+    if (wanted && Array.from(service.options).some((o) => o.value === wanted)) { service.value = wanted; syncService(); }
     if (q.get('delka') || q.get('vyska')) {
       service.value = 'pronajem-leseni';
       syncService();
@@ -411,28 +371,4 @@
     });
   });
 
-  /* Fotografie ze zakázek: zvětšení ------------------------------------- */
-  const dialog = $('[data-lightbox]');
-  const shots = $$('[data-shot]');
-  if (dialog && dialog.showModal && shots.length) {
-    const img = $('img', dialog);
-    const cap = $('figcaption', dialog);
-    let index = 0;
-    const open = (n) => {
-      index = (n + shots.length) % shots.length;
-      img.src = $('[data-zoom]', shots[index]).dataset.zoom;
-      img.alt = $('img', shots[index]).alt;
-      cap.textContent = $('figcaption', shots[index]).textContent.trim().replace(/\s+/g, ' ');
-      if (!dialog.open) dialog.showModal();
-    };
-    shots.forEach((shot, n) => $('[data-zoom]', shot).addEventListener('click', () => open(n)));
-    $('[data-lb-prev]', dialog).addEventListener('click', () => open(index - 1));
-    $('[data-lb-next]', dialog).addEventListener('click', () => open(index + 1));
-    $('[data-lb-close]', dialog).addEventListener('click', () => dialog.close());
-    dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
-    dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowLeft') open(index - 1);
-      if (e.key === 'ArrowRight') open(index + 1);
-    });
-  }
 })();
