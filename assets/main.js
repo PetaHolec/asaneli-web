@@ -8,24 +8,9 @@
   /* Hlavička a mobilní nabídka ------------------------------------------ */
   const header = $('[data-header]');
   const menu = $('[data-menu]');
-  const bar = $('[data-mbar]');
-  const cta = $('[data-main-cta]') || $('main h1');
   const form = $('[data-form]');
-  const foot = $('.foot');
-
-  const onScroll = () => {
-    header.classList.toggle('is-scrolled', scrollY > 10);
-    if (!bar) return;
-    const passed = cta ? cta.getBoundingClientRect().bottom < 80 : scrollY > 300;
-    const near = [form, foot].some((el) => {
-      if (!el) return false;
-      const r = el.getBoundingClientRect();
-      return r.top < innerHeight * 0.8 && r.bottom > 0;
-    });
-    bar.classList.toggle('is-shown', passed && !near);
-  };
+  const onScroll = () => header.classList.toggle('is-scrolled', scrollY > 10);
   addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
   onScroll();
 
   if (menu) {
